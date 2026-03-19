@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Muneer Abbas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .about-hero {
+      padding-top: 140px;
+      padding-bottom: 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 5%;
+      padding-right: 5%;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    /* ── LEFT COLUMN ── */
+    .about-photo-col {
+      position: sticky;
+      top: 90px;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .about-photo-wrap img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 14px;
+      filter: grayscale(15%) contrast(1.05);
+    }
+
+    .about-photo-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(to bottom, transparent 60%, rgba(8,8,8,0.7));
+    }
+
+    .about-photo-caption {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      right: 1.5rem;
+    }
+
+    .about-photo-caption h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .about-photo-caption p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 0.8rem 1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .meta-item i {
+      width: 18px;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .meta-item span { color: var(--text-sub); }
+    .meta-item strong { color: var(--white); margin-left: auto; }
+
+    /* ── RIGHT COLUMN ── */
+    .about-content h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      font-size: 0.97rem;
+    }
+
+    .about-content p strong { color: var(--text-sub); }
+
+    /* ── SKILLS ── */
+    .skills-section {
+      margin-top: 3rem;
+    }
+
+    .skills-section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    .skill-bar-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+    }
+
+    .skill-bar-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-name {
+      font-size: 0.82rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-name i { color: var(--accent); }
+
+    .skill-pct {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .skill-track {
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      border-radius: 2px;
+      animation: fillBar 1.5s ease forwards;
+      transform-origin: left;
+    }
+
+    @keyframes fillBar {
+      from { width: 0; }
+    }
+
+    /* ── EDUCATION ── */
+    .edu-section {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .edu-section h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .edu-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      background: var(--accent-glow);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .edu-degree {
+      font-weight: 700;
+      color: var(--white);
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-school {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 0.3rem;
+    }
+
+    .edu-dates {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+    }
+
+    /* ── VALUES ── */
+    .values-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .value-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .value-chip:hover { border-color: rgba(0,212,255,0.3); }
+    .value-chip i { color: var(--accent); font-size: 1.2rem; margin-bottom: 0.5rem; display: block; }
+    .value-chip span { font-size: 0.78rem; color: var(--text-sub); }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-photo-col { position: static; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .values-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">M<span>.</span>Abbas</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <div class="about-hero page-fade">
+    <div class="section-label">About Me</div>
+    <h2 class="section-title">The Developer Behind <br>The Code</h2>
+
+    <div class="about-grid">
+      <!-- LEFT: PHOTO + META -->
+      <div class="about-photo-col">
+        <div class="about-photo-wrap">
+          <img src="assets/muneer.png" alt="Muneer Abbas" />
+          <div class="about-photo-overlay"></div>
+          <div class="about-photo-caption">
+            <h3>Muneer Abbas</h3>
+            <p>Flutter App Developer</p>
+          </div>
+        </div>
+
+        <div class="about-meta">
+          <div class="meta-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Location</span>
+            <strong>Gilgit, Pakistan</strong>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-envelope"></i>
+            <span>Email</span>
+            <strong style="font-size:0.78rem">muneerabbase041@gmail.com</strong>
+          </div>
+          <div class="meta-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WhatsApp</span>
+            <strong>03 416919472</strong>
+          </div>
+          <div class="meta-item">
+            <i class="fa-solid fa-circle-check" style="color:#00ff88"></i>
+            <span>Status</span>
+            <strong style="color:#00ff88">Open for Work</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CONTENT -->
+      <div class="about-content">
+        <h2>Passionate About Building<br>Exceptional Mobile Apps</h2>
+
+        <p>
+          Hello! I'm <strong>Muneer Abbas</strong>, a Flutter App Developer based in Gilgit, Pakistan. I specialize in building cross-platform mobile applications that are not only visually appealing but also performant and scalable.
+        </p>
+
+        <p>
+          My journey in mobile development started with a deep curiosity for creating seamless user experiences. Over time, I've honed my skills in <strong>Dart &amp; Flutter</strong>, working with modern backend solutions like <strong>Firebase</strong> and <strong>Supabase</strong> to deliver production-ready apps.
+        </p>
+
+        <p>
+          I've had the opportunity to work with multiple companies — from <strong>Tech Fusion</strong> to <strong>GenCodeLab</strong> and currently <strong>SairowSolutionsGB</strong> — which has given me a diverse perspective on building solutions for real-world problems.
+        </p>
+
+        <!-- SKILLS -->
+        <div class="skills-section">
+          <h3>Technical Proficiency</h3>
+          <div class="skills-grid">
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-brands fa-flutter"></i> Flutter</span>
+                <span class="skill-pct">90%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-solid fa-code"></i> Dart</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-solid fa-fire"></i> Firebase</span>
+                <span class="skill-pct">82%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-solid fa-database"></i> Supabase</span>
+                <span class="skill-pct">78%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:78%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-brands fa-react"></i> React Native</span>
+                <span class="skill-pct">72%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:72%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top">
+                <span class="skill-name"><i class="fa-brands fa-git-alt"></i> Git / GitHub</span>
+                <span class="skill-pct">80%</span>
+              </div>
+              <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- EDUCATION -->
+        <div class="edu-section">
+          <h3>Education</h3>
+          <div class="edu-card">
+            <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <div>
+              <div class="edu-degree">Bachelor of Science in Computer Science</div>
+              <div class="edu-school">Virtual University of Pakistan</div>
+              <div class="edu-dates">2024 — 2028 &nbsp;·&nbsp; Ongoing</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VALUES -->
+        <div style="margin-top:2.5rem">
+          <h3 style="font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:0.2rem">Core Values</h3>
+          <div class="values-row">
+            <div class="value-chip">
+              <i class="fa-solid fa-bolt"></i>
+              <span>Performance First</span>
+            </div>
+            <div class="value-chip">
+              <i class="fa-solid fa-layer-group"></i>
+              <span>Clean Architecture</span>
+            </div>
+            <div class="value-chip">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Great UX</span>
+            </div>
+            <div class="value-chip">
+              <i class="fa-solid fa-rotate"></i>
+              <span>Continuous Learning</span>
+            </div>
+            <div class="value-chip">
+              <i class="fa-solid fa-handshake"></i>
+              <span>Collaboration</span>
+            </div>
+            <div class="value-chip">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>Code Quality</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Muneer Abbas. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="mailto:muneerabbase041@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://wa.me/923416919472" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <span>Built with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> in Gilgit, Pakistan</span>
+  </footer>
+</body>
+</html>

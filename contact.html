@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Muneer Abbas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .contact-hero {
+      padding-top: 140px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-left: 5%;
+      padding-right: 5%;
+      padding-bottom: 100px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 480px;
+      gap: 4rem;
+      margin-top: 4rem;
+      align-items: start;
+    }
+
+    /* ── LEFT INFO ── */
+    .contact-info h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info > p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s;
+    }
+
+    .contact-method:hover {
+      border-color: rgba(0,212,255,0.3);
+      transform: translateX(6px);
+    }
+
+    .cm-icon {
+      width: 44px; height: 44px;
+      min-width: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .cm-icon-email { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); color: var(--accent); }
+    .cm-icon-wa { background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.15); color: #00ff88; }
+    .cm-icon-loc { background: rgba(255,171,64,0.08); border: 1px solid rgba(255,171,64,0.15); color: #ffab40; }
+
+    .cm-body { flex: 1; }
+    .cm-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: 'DM Mono', monospace; }
+    .cm-value { font-size: 0.92rem; color: var(--white); font-weight: 500; }
+
+    .cm-arrow { color: var(--text-muted); font-size: 0.85rem; transition: color 0.2s; }
+    .contact-method:hover .cm-arrow { color: var(--accent); }
+
+    /* ── SOCIAL ROW ── */
+    .social-row {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .social-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.25s;
+    }
+
+    .social-btn:hover {
+      border-color: rgba(0,212,255,0.35);
+      color: var(--accent);
+      background: var(--accent-glow);
+      transform: translateY(-3px);
+    }
+
+    /* ── CONTACT FORM ── */
+    .contact-form-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem;
+    }
+
+    .form-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      transition: border-color 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--text-muted); }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: rgba(0,212,255,0.4);
+      box-shadow: 0 0 0 3px rgba(0,212,255,0.06);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--accent);
+      border: none;
+      border-radius: 8px;
+      color: var(--bg);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn:hover {
+      background: #33ddff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,212,255,0.3);
+    }
+
+    /* ── SUCCESS MSG ── */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .success-icon {
+      width: 60px; height: 60px;
+      background: rgba(0,255,136,0.1);
+      border: 1px solid rgba(0,255,136,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      color: #00ff88;
+      font-size: 1.5rem;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      margin-top: 4rem;
+      padding-top: 4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .faq-item h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .faq-item p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">M<span>.</span>Abbas</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="experience.html">Experience</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html" class="active nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="contact-hero page-fade">
+    <div class="section-label">Let's Connect</div>
+    <h2 class="section-title">Get In Touch</h2>
+
+    <div class="contact-grid">
+      <!-- INFO -->
+      <div class="contact-info">
+        <h2>Ready to Build<br>Something Together?</h2>
+        <p>
+          Whether you have a project idea, need a Flutter developer, or just want to say hello — I'd love to hear from you. I typically respond within 24 hours.
+        </p>
+
+        <div class="contact-methods">
+          <a href="mailto:muneerabbase041@gmail.com" class="contact-method">
+            <div class="cm-icon cm-icon-email"><i class="fa-solid fa-envelope"></i></div>
+            <div class="cm-body">
+              <div class="cm-label">Email</div>
+              <div class="cm-value">muneerabbase041@gmail.com</div>
+            </div>
+            <i class="fa-solid fa-arrow-right cm-arrow"></i>
+          </a>
+          <a href="https://wa.me/923416919472" target="_blank" class="contact-method">
+            <div class="cm-icon cm-icon-wa"><i class="fa-brands fa-whatsapp"></i></div>
+            <div class="cm-body">
+              <div class="cm-label">WhatsApp</div>
+              <div class="cm-value">+92 341 6919472</div>
+            </div>
+            <i class="fa-solid fa-arrow-right cm-arrow"></i>
+          </a>
+          <div class="contact-method" style="cursor:default">
+            <div class="cm-icon cm-icon-loc"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="cm-body">
+              <div class="cm-label">Location</div>
+              <div class="cm-value">Gilgit, Pakistan</div>
+            </div>
+            <i class="fa-solid fa-globe cm-arrow"></i>
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.2rem">
+          <div class="section-label" style="font-size:0.7rem;margin-bottom:0.8rem">Social Links</div>
+          <div class="social-row">
+            <a href="https://github.com" target="_blank" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://twitter.com" target="_blank" class="social-btn" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="mailto:muneerabbase041@gmail.com" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="available-badge">
+          <div class="available-dot"></div>
+          Available for freelance &amp; full-time roles
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="contact-form-wrap">
+        <div id="formContent">
+          <div class="form-title">Send a Message</div>
+          <div class="form-sub">Fill out the form and I'll get back to you shortly.</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="fname" placeholder="John" />
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="lname" placeholder="Doe" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="john@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label>Subject</label>
+            <select id="subject">
+              <option value="" disabled selected>Select a topic...</option>
+              <option>Flutter Development Project</option>
+              <option>Full-Time Role / Job Opportunity</option>
+              <option>Freelance Collaboration</option>
+              <option>Technical Consultation</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="message" placeholder="Tell me about your project or opportunity..."></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="submitForm()">
+            <i class="fa-solid fa-paper-plane"></i>
+            Send Message
+          </button>
+        </div>
+
+        <div class="success-msg" id="successMsg">
+          <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;color:var(--white);margin-bottom:0.5rem">Message Received!</h3>
+          <p style="color:var(--text-muted);font-size:0.88rem">Thanks for reaching out. I'll get back to you within 24 hours.</p>
+          <button onclick="resetForm()" class="btn btn-outline" style="margin-top:1.5rem">
+            <i class="fa-solid fa-rotate"></i> Send Another
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title" style="font-size:1.8rem">Common Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Are you available for remote work?</h4>
+          <p>Yes, I'm fully available for remote positions and freelance projects globally. I have experience working in distributed teams.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What platforms do you build for?</h4>
+          <p>I build cross-platform mobile apps for both iOS and Android using Flutter, meaning a single codebase for both platforms.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can you work with existing codebases?</h4>
+          <p>Absolutely. I'm comfortable joining ongoing projects, doing code reviews, refactoring existing Flutter apps, or adding new features.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What backend services do you use?</h4>
+          <p>I specialize in Firebase (Firestore, Auth, Storage, FCM) and Supabase (PostgreSQL, auth, storage), plus REST API integrations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span>© 2025 Muneer Abbas. All rights reserved.</span>
+    <div class="footer-social">
+      <a href="mailto:muneerabbase041@gmail.com" title="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://wa.me/923416919472" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://github.com" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+    <span>Built with <i class="fa-solid fa-heart" style="color:var(--accent)"></i> in Gilgit, Pakistan</span>
+  </footer>
+
+  <script>
+    function submitForm() {
+      const fname = document.getElementById('fname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!fname || !email || !message) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+
+      document.getElementById('formContent').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+
+    function resetForm() {
+      document.getElementById('formContent').style.display = 'block';
+      document.getElementById('successMsg').style.display = 'none';
+      document.getElementById('fname').value = '';
+      document.getElementById('lname').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('subject').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+</body>
+</html>
